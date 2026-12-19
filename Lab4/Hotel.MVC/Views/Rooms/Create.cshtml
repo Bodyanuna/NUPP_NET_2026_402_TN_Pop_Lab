@@ -1,0 +1,16 @@
+@model Hotel.Infrastructure.Models.StandardRoomModel
+@{
+    ViewData["Title"] = "Новий номер";
+}
+<h1>Додати номер</h1>
+<form asp-action="Create" method="post">
+    <div class="form-group"><label asp-for="Number">Номер кімнати</label><input asp-for="Number" type="number" /></div>
+    <div class="form-group"><label asp-for="PricePerNight">Ціна за ніч</label><input asp-for="PricePerNight" type="number" step="0.01" /></div>
+    <div class="form-group"><label asp-for="Capacity">Місткість</label><input asp-for="Capacity" type="number" /></div>
+    <div class="form-group"><label asp-for="BedType">Тип ліжка</label><input asp-for="BedType" type="text" /></div>
+    <div class="form-group"><label asp-for="Floor">Поверх</label><input asp-for="Floor" type="number" /></div>
+    <div class="form-group"><label><input asp-for="HasBalcony" type="checkbox" /> Є балкон</label></div>
+    <div class="form-group"><label><input asp-for="IsAvailable" type="checkbox" /> Вільний</label></div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a class="btn btn-edit" asp-action="Index">Назад</a>
+</form>
