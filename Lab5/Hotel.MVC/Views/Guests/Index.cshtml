@@ -1,0 +1,32 @@
+@model IEnumerable<Hotel.Infrastructure.Models.GuestModel>
+@{
+    ViewData["Title"] = "Гості готелю";
+}
+<h1>Гості</h1>
+<p><a class="btn btn-primary" asp-action="Create">+ Додати гостя</a></p>
+<table>
+    <thead>
+        <tr>
+            <th>ПІБ</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var g in Model)
+    {
+        <tr>
+            <td>@g.FullName</td>
+            <td>@g.Phone</td>
+            <td>@g.Email</td>
+            <td class="actions">
+                <a class="btn btn-edit" asp-action="Edit" asp-route-id="@g.Id">Змінити</a>
+                <form asp-action="Delete" asp-route-id="@g.Id" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
