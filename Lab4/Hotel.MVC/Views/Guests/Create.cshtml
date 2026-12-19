@@ -1,0 +1,12 @@
+@model Hotel.Infrastructure.Models.GuestModel
+@{
+    ViewData["Title"] = "Новий гість";
+}
+<h1>Додати гостя</h1>
+<form asp-action="Create" method="post">
+    <div class="form-group"><label asp-for="FullName">ПІБ</label><input asp-for="FullName" type="text" /></div>
+    <div class="form-group"><label asp-for="Phone">Телефон</label><input asp-for="Phone" type="text" /></div>
+    <div class="form-group"><label asp-for="Email">Email</label><input asp-for="Email" type="email" /></div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a class="btn btn-edit" asp-action="Index">Назад</a>
+</form>

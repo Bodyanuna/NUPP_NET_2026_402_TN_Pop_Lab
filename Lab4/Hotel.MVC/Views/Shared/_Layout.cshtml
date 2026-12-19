@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Готель</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+        nav { background: #1f3b5c; padding: 12px 28px; display: flex; gap: 22px; align-items: center; }
+        nav a { color: #fff; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        nav .brand { font-size: 18px; margin-right: 20px; }
+        .container { max-width: 980px; margin: 28px auto; background: #fff; padding: 24px 28px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; font-size: 24px; color: #1f3b5c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #d7dce2; padding: 9px 12px; text-align: left; }
+        th { background: #eef2f6; }
+        .btn { display: inline-block; padding: 6px 12px; border-radius: 4px; text-decoration: none; border: none; cursor: pointer; font-size: 14px; }
+        .btn-primary { background: #1f5c99; color: #fff; }
+        .btn-edit { background: #e8eef5; color: #1f3b5c; }
+        .btn-danger { background: #c93b3b; color: #fff; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 4px; }
+        .form-group input[type=text], .form-group input[type=number], .form-group input[type=email] { width: 100%; max-width: 420px; padding: 7px 10px; border: 1px solid #c4cbd3; border-radius: 4px; }
+        .actions { display: flex; gap: 8px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span class="brand" style="color:#fff;font-weight:bold;">Готель (MVC)</span>
+        <a asp-controller="Rooms" asp-action="Index">Номери</a>
+        <a asp-controller="Guests" asp-action="Index">Гості</a>
+    </nav>
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>
